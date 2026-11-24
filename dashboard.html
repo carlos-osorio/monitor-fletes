@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolución de fletes por corredor</title>
+<style>
+  :root { --tinta: #222; --suave: #666; --borde: #ddd; --fondo: #fff; --cabecera: #f4f4f4; }
+  body { max-width: 980px; margin: 2rem auto; padding: 0 1rem; background: var(--fondo);
+          font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; color: var(--tinta); }
+  h1 { font-size: 1.5rem; margin-bottom: .2rem; }
+  h2 { font-size: 1.15rem; margin-top: 2.2rem; }
+  .sub { color: var(--suave); margin-top: 0; }
+  img { width: 100%; height: auto; }
+  .leyenda { font-size: .9rem; color: var(--suave); }
+  .leyenda b.azul { color: #2a78d6; } .leyenda b.gris { color: #9a9890; }
+  .tabla { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .92rem; }
+  th, td { border: 1px solid var(--borde); padding: 6px 10px; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: var(--cabecera); white-space: normal; vertical-align: bottom; }
+  .nota { font-size: .88rem; color: var(--suave); }
+  .aviso { background: #fff6e0; padding: .6rem .9rem; border-radius: 6px; }
+</style>
+</head>
+<body>
+<p><a href="index.html">← Boletín del mes</a></p>
+<h1>Evolución del pago por viaje por corredor</h1>
+<p class="sub">Carga pesada por carretera en Colombia, jun. 2024 a oct. 2026.
+Fuente: RNDC (Ministerio de Transporte), IPC (DANE). Actualizado el 2026-11-24.</p>
+
+
+<h2>El mercado en conjunto</h2>
+<p>Índice del pago por viaje del conjunto de corredores (promedio de jun. 2024 a
+ago. 2024 = 100).
+La diferencia entre las dos líneas es la inflación del período.</p>
+<p>El aumento no fue gradual: +19% ocurrió entre jun. 2024 y ene. 2025, con saltos en septiembre y diciembre de 2024 (ver notas). Desde ene. 2025 el cambio es de +1%, descontada la inflación. Por eso el cambio acumulado depende sobre todo de ese episodio y no describe una tendencia.</p>
+<img src="img/mercado.png" alt="Índice del pago por viaje del mercado en pesos corrientes y descontada la inflación">
+
+<h2>Cada corredor frente al mercado</h2>
+<p class="leyenda"><b class="azul">Azul</b>: el corredor. <b class="gris">Gris</b>: el mercado.
+Índices en pesos de oct. 2026, descontada la inflación, con la misma base y la misma escala en todos los paneles.
+Encima de cada panel: el pago por viaje del último mes y el cambio acumulado
+(promedio de los últimos 3 meses frente a los primeros 3).
+Ordenados por número de viajes.</p>
+<img src="img/corredores.png" alt="Pequeños múltiplos del índice del pago por viaje de cada corredor frente al mercado">
+
+<h2>Tabla de corredores</h2>
+<div class="tabla"><table>
+<tr><th>Corredor</th><th>Pago por viaje, oct. 2026</th><th>Cambio en pesos corrientes</th><th>Cambio descontada la inflación</th>
+<th>Costo por tonelada-km, oct. 2026</th><th>Viajes en el período</th></tr>
+<tr><td>Buenaventura → Bogotá</td><td>$5,85 M</td><td>+38%</td><td>+23%</td><td>$575</td><td>116.109</td></tr><tr><td>Cartagena → Bogotá</td><td>$7,02 M</td><td>+57%</td><td>+40%</td><td>$352</td><td>48.436</td></tr><tr><td>Buenaventura → Funza</td><td>$5,39 M</td><td>+40%</td><td>+25%</td><td>$669</td><td>44.915</td></tr><tr><td>Buenaventura → Medellín</td><td>$6,00 M</td><td>+38%</td><td>+23%</td><td>$636</td><td>35.394</td></tr><tr><td>Buenaventura → Cota</td><td>$5,70 M</td><td>+24%</td><td>+11%</td><td>$445</td><td>32.264</td></tr><tr><td>Cartagena → Funza</td><td>$6,93 M</td><td>+55%</td><td>+38%</td><td>$388</td><td>26.928</td></tr><tr><td>Buenaventura → Mosquera</td><td>$5,66 M</td><td>+34%</td><td>+20%</td><td>$592</td><td>26.232</td></tr><tr><td>Cartagena → Tocancipá</td><td>$7,76 M</td><td>+46%</td><td>+31%</td><td>$308</td><td>21.188</td></tr><tr><td>Bogotá → Cartagena</td><td>$6,19 M</td><td>+46%</td><td>+31%</td><td>$390</td><td>20.334</td></tr><tr><td>Barranquilla → Bogotá</td><td>$6,91 M</td><td>+44%</td><td>+28%</td><td>$241</td><td>16.438</td></tr><tr><td>Buenaventura → Tenjo</td><td>$4,96 M</td><td>+40%</td><td>+25%</td><td>$888</td><td>16.096</td></tr><tr><td>Cartagena → Medellín</td><td>$5,49 M</td><td>+34%</td><td>+20%</td><td>$416</td><td>16.076</td></tr><tr><td>Cartagena → Cota</td><td>$7,18 M</td><td>+58%</td><td>+41%</td><td>$302</td><td>15.634</td></tr><tr><td>Buenaventura → Tocancipá</td><td>$5,96 M</td><td>+33%</td><td>+18%</td><td>$558</td><td>14.353</td></tr><tr><td>Cartagena → Girardota</td><td>$5,17 M</td><td>+25%</td><td>+12%</td><td>$413</td><td>13.295</td></tr><tr><td>Cartagena → Madrid</td><td>$7,51 M</td><td>+75%</td><td>+56%</td><td>$361</td><td>13.006</td></tr><tr><td>Buenaventura → Madrid</td><td>$5,79 M</td><td>+34%</td><td>+20%</td><td>$415</td><td>12.767</td></tr><tr><td>Nobsa → Bogotá *</td><td>$2,35 M (jul. 2026)</td><td>+19%</td><td>+7%</td><td>en revisión</td><td>12.182</td></tr><tr><td>Buenaventura → Itagüí</td><td>$5,92 M</td><td>+39%</td><td>+24%</td><td>$577</td><td>11.797</td></tr>
+</table></div>
+
+<h2>Notas</h2>
+<ul class="nota">
+<li>Viajes en tractocamión de carga seca, con valor declarado, en rutas de más de 200 km.
+Se excluyen los contenedores vacíos (son reposicionamientos, no fletes con carga) y los corredores
+cuya carga por viaje varía tanto que el pago no es comparable.</li>
+<li>El pago por viaje es la medida del precio del flete. El costo por tonelada-km sirve para
+comparar niveles entre corredores, pero se mueve también cuando cambia la carga de los camiones.</li>
+<li>El índice de un corredor también se mueve cuando cambia el tipo de mercancía que transporta.
+Un cambio grande merece revisarse antes de leerse como un cambio de precio.</li>
+<li>* Nobsa → Bogotá: desde agosto de 2026 los valores declarados caen a una fracción del nivel
+previo con la misma mercancía, carga y vehículo, por debajo de lo que cuesta operar el viaje.
+Es probable un cambio en la forma de declarar el valor; la serie se corta mientras se verifica.</li>
+<li>Episodio de 2024: los saltos del pago por viaje en septiembre y diciembre de 2024 coinciden con
+las dos alzas de $400 por galón del ACPM (7 de septiembre y 1 de diciembre) pactadas para levantar el
+paro camionero. El combustible solo explica una parte: cada alza subió el ACPM cerca de 4%, y el pago por
+viaje subió 9% y 6% en esos meses. El mismo acuerdo comprometió al Gobierno a reforzar el piso de costos
+del SICE-TAC y su control, lo que puede haber subido los fletes pagados, los fletes declarados o ambos.
+Hipótesis en verificación.</li>
+<li>Inflación: IPC total nacional del DANE. Los pesos se expresan al nivel de precios del último mes.</li>
+</ul>
+<p class="nota"><a href="https://github.com/carlos-osorio/monitor-fletes">Metodología y código</a></p>
+</body>
+</html>

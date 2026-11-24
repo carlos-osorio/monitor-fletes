@@ -27,6 +27,7 @@ CARGA_VARIABLE_MAXIMA = 0.30      # excluye corredores con desv. de Δlog(ton po
 MAD_MINIMO = 0.02                 # piso de escala (2%)
 MIN_PERIODOS = 12                 # historia mínima para estimar la escala
 DENSIDAD_MINIMA = 10              # ton/viaje: un tractocamión con menos no transporta carga pesada creíble
+MERCANCIAS_SIN_CARGA = {"CONTENEDOR VACIO"}  # reposicionamientos: no son fletes con carga (DECISIONS.md, nov 2026)
 
 
 def cargar(dir_parquet):
@@ -39,13 +40,14 @@ def cargar(dir_parquet):
 
 
 def filtrar(df):
-    """Filtros del contrato: pesados, con valor declarado, sin líquidos, larga distancia."""
+    """Filtros del contrato: pesados, con valor declarado, sin líquidos, larga distancia, con carga."""
     f = df[df["CONFIG_VEHICULO"].str.contains(CONFIG_PESADOS, case=False, na=False) &
            (df["VALORESPAGADOS"] > 0) &
            (df["VIAJESVALORCERO"] == 0) &
            (df["VIAJESLIQUIDOS"] == 0) &
            (df["KILOMETROS"] >= KM_MINIMO) &
-           (df["CODMUNICIPIOORIGEN"] != df["CODMUNICIPIODESTINO"])].copy()
+           (df["CODMUNICIPIOORIGEN"] != df["CODMUNICIPIODESTINO"]) &
+           (~df["MERCANCIA"].str.strip().isin(MERCANCIAS_SIN_CARGA))].copy()
     f["corredor"] = f["MUNICIPIOORIGEN"] + " → " + f["MUNICIPIODESTINO"]
     return f
 
@@ -75,6 +77,14 @@ def construir_panel(f):
     return panel, pago_viaje, viajes, ton_viaje, livianos
 
 
+def seleccionar(var_viaje, var_carga):
+    """Corredores comparables: excluye pago muy volátil y carga por viaje muy variable."""
+    volatiles = var_viaje.std()[var_viaje.std() > VOLATILIDAD_MAXIMA].index.tolist()
+    carga_variable = var_carga.std()[var_carga.std() > CARGA_VARIABLE_MAXIMA].index.tolist()
+    cols = [c for c in var_viaje.columns if c not in volatiles and c not in carga_variable]
+    return cols, volatiles, carga_variable
+
+
 def z_sombra(resid):
     """z robusto del residuo, escala expandiente por corredor (solo pasado)."""
     def por_corredor(col):
@@ -101,9 +111,7 @@ def main(mes=None):
     var_tonkm = np.log(panel).diff()
     var_carga = np.log(ton_viaje).diff()
 
-    volatiles = var_viaje.std()[var_viaje.std() > VOLATILIDAD_MAXIMA].index.tolist()
-    carga_variable = var_carga.std()[var_carga.std() > CARGA_VARIABLE_MAXIMA].index.tolist()
-    cols = [c for c in panel.columns if c not in volatiles and c not in carga_variable]
+    cols, volatiles, carga_variable = seleccionar(var_viaje, var_carga)
     var_v1 = var_viaje[cols]
 
     factor = var_v1.median(axis=1)                 # movimiento común del mercado (pago por viaje)

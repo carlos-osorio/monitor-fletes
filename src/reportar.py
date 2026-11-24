@@ -153,6 +153,7 @@ def main(mes=None):
            "como información. Datos con unos dos meses de rezago. Metodología y código "
            "en el repositorio.",
            "",
+           "*[Evolución histórica por corredor](https://carlos-osorio.github.io/monitor-fletes/dashboard.html)* · "
            f"*[Metodología y código](https://github.com/carlos-osorio/monitor-fletes)*"]
 
     texto = "\n".join(md)

@@ -4,6 +4,58 @@ Módulo terrestre del observatorio de fricción logística. Índice de fletes
 por tonelada-kilómetro sobre datos del RNDC. Formato: lo más reciente arriba.
 
 ---
+## 2026-11-24 — Página de evolución histórica, contenedores vacíos y Nobsa en revisión
+
+**Página de evolución (`dashboard.html`).** El boletín cuenta qué pasó en el mes; la
+página muestra la trayectoria de cada corredor desde jun. 2024. Pequeños múltiplos
+del índice del pago por viaje (base: promedio de los 3 primeros meses = 100), cada
+corredor frente al factor común del boletín, misma escala en todos los paneles,
+más una tabla de niveles ($/ton-km). La genera `src/graficar.py` en el ciclo
+mensual, después de `reportar.py`. Se enlaza desde el boletín.
+
+**Inflación.** La página se presenta descontada la inflación con el IPC total
+nacional del DANE (anexo "Variaciones porcentuales (IPC)", guardado en
+`data/externo/ipc.xlsx`; se reemplaza cada mes). Si el IPC no cubre el último mes
+de fletes, la página sale en pesos corrientes y lo avisa: nunca se completa un mes
+faltante. El IPC responde "¿se paga más en poder de compra?", no "¿el flete subió
+más que sus costos?"; para lo segundo el comparador es el ICTC del DANE (pendiente,
+ligado a la brecha frente a SICE-TAC).
+
+**El aumento real es un episodio, no una tendencia.** Con el IPC, el mercado sube +35%
+nominal y +20% real entre jun. 2024 y oct. 2026, pero +19% ocurrió antes de ene. 2025;
+desde entonces el real se mueve +1%. Los saltos mensuales del factor común son +8,8%
+en sep. 2024 y +5,5% en dic. 2024, los meses de las dos alzas de $400/galón del ACPM
+(7 sep. y 1 dic. 2024) pactadas para levantar el paro camionero (ACPM Bogotá: ~$9.756
+→ $10.156 → $10.556, unos 4% cada una). Si el combustible pesa 30–40% del costo de
+operar (supuesto, por verificar con SICE-TAC), cada alza explicaría 1–2 puntos, no 6–9.
+El acuerdo también comprometió reforzar el piso del SICE-TAC y su control (borradores de
+decreto de oct. 2024: alerta del RNDC cuando el valor registrado esté por debajo del piso).
+Eso pudo subir el flete pagado o solo el declarado: si el RNDC alerta por valores bajos,
+un generador puede declarar más sin pagar más. Hipótesis abierta; la página lo dice en
+las notas y calcula el texto del episodio con `FIN_EPISODIO_2024`.
+
+**Contenedores vacíos fuera del filtro.** `MERCANCIA == "CONTENEDOR VACIO"` es un
+reposicionamiento, no un flete con carga, y paga cerca de $1 M por viaje. En
+Cartagena → Madrid eran el 14% de los viajes: su caída de 796 a 77 viajes entre el
+primer y el segundo semestre de 2026 explicaba unas dos terceras partes del salto
+del pago por viaje (de $5,6 M a $7,3 M); dentro de cada mercancía el aumento fue de
+2% a 12%. En los demás corredores pesan 0–6%. Se regeneraron agosto y octubre: los
+titulares no cambian; en agosto Cartagena → Madrid pasa de "subió 12%" a "estable".
+En octubre Cartagena → Yumbo sale del top 20 y entra Buenaventura → Itagüí.
+Septiembre conserva la métrica con que se publicó.
+
+**Nobsa → Bogotá en revisión desde ago. 2026.** Con la misma mercancía (cemento,
+piezas de fundición), la misma carga (34 t), el mismo vehículo y la misma ruta
+(215 km), el pago por viaje cae de ~$2,3 M a $1,0 M en oct. (cemento: $0,6 M; un
+registro de 39 viajes a $180.000). Esos valores no cubren combustible y peajes de
+430 km. En jul. 2026 los viajes cayeron a 61 (de ~550). Lectura probable: cambio en
+lo que declaran uno o varios generadores (anticipo, flota propia u otra figura), no
+un cambio de precio. En la página la serie se corta en jul. 2026
+(`CORREDORES_EN_REVISION` en `graficar.py`). El boletín la sigue mostrando; no se
+crea una regla automática con un solo caso. Verificación pendiente: contrastar
+contra SICE-TAC.
+
+---
 ## 2026-11-13 — El movimiento se mide sobre el pago por viaje, no sobre $/ton-km
 
 **Contexto:** el residuo en $/ton-km$ estaba dominado por la carga por viaje, no por
