@@ -1,0 +1,64 @@
+# Ciclo mensual del boletín de fletes.
+# Se dispara cuando el notebook de ingesta sube un extracto nuevo a data/procesado/,
+# o a mano desde la pestaña Actions. No publica: abre una propuesta (pull request)
+# con el boletín, la página de evolución y la ayuda de revisión. Se publica al aprobarla.
+name: Ciclo mensual
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/procesado/fletes_*.parquet"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ciclo-mensual
+  cancel-in-progress: false
+
+jobs:
+  ciclo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install pandas pyarrow numpy matplotlib openpyxl
+
+      - name: Mes a procesar
+        id: mes
+        run: |
+          ultimo=$(ls data/procesado/fletes_*.parquet | sort | tail -1 | sed 's/.*fletes_\([0-9]\{4\}\)\([0-9]\{2\}\)\.parquet/\1-\2/')
+          echo "mes=$ultimo" >> "$GITHUB_OUTPUT"
+          echo "Mes: $ultimo"
+
+      - name: Descargar IPC del DANE
+        continue-on-error: true
+        run: python src/descargar_ipc.py
+
+      - name: Calcular, reportar y graficar
+        run: |
+          python src/calcular.py
+          python src/reportar.py
+          python src/graficar.py
+
+      - name: Ayuda de revisión
+        run: python src/revisar.py "$RUNNER_TEMP/revision.md" > /dev/null
+
+      - name: Limpiar archivos intermedios
+        run: rm -f data/indice_*.json
+
+      - name: Abrir propuesta de publicación
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: ciclo/${{ steps.mes.outputs.mes }}
+          commit-message: "Boletín ${{ steps.mes.outputs.mes }} (ciclo automático)"
+          title: "Boletín de fletes ${{ steps.mes.outputs.mes }}"
+          body-path: ${{ runner.temp }}/revision.md
+          delete-branch: true
