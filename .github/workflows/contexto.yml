@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar dependencias
-        run: pip install pandas pyarrow numpy matplotlib openpyxl
+        run: pip install pandas pyarrow numpy matplotlib openpyxl markdown
 
       - name: Regenerar boletín y página
         run: |
