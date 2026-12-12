@@ -15,15 +15,22 @@ RNDC – Ministerio de Transporte. Ingesta mensual manual desde el portal
 público.
 
 ## Ciclo mensual
-1. Ingesta del RNDC con `notebooks/00_ingesta_mensual.ipynb` (extracto en `data/procesado/`).
-2. IPC del DANE: descargar el anexo "Variaciones porcentuales (IPC)" de la
-   [página técnica del IPC](https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc/ipc-informacion-tecnica)
-   y reemplazar `data/externo/ipc.xlsx`. Sin este paso, la página de evolución sale en pesos corrientes.
-3. Generar las salidas:
-   ```
-   python src/calcular.py
-   python src/reportar.py
-   python src/graficar.py
-   ```
-   Producen el boletín (`reports/`, `index.html`) y la página de evolución
-   (`dashboard.html`, `img/`).
+1. Descargar el extracto del RNDC del portal del Ministerio de Transporte (manual).
+2. Correr `notebooks/00_ingesta_mensual.ipynb` en Colab: convierte a parquet y lo sube a
+   `data/procesado/`.
+3. Eso dispara el workflow **Ciclo mensual** (`.github/workflows/ciclo.yml`), que intenta
+   bajar el IPC del DANE (`src/descargar_ipc.py`), corre `calcular`, `reportar`,
+   `graficar` y `revisar`, y abre una propuesta (pull request) `ciclo/AAAA-MM` con el
+   boletín, la página de evolución y una ayuda de revisión.
+4. Revisar la propuesta. Si el titular es correcto pero incompleto, crear en esa rama
+   `contexto/AAAA-MM.md`; si su primera línea es `Titular: ...`, reemplaza el titular
+   automático. El workflow **Contexto del boletín** regenera el boletín en la misma rama.
+   Si el IPC no se pudo bajar, subir en esa rama el anexo del DANE
+   `anex-IPC-Variacion-<mes><año>.xlsx` (con **Variacion** en el nombre) como
+   `data/externo/ipc.xlsx`.
+5. Aprobar (Merge): GitHub Pages publica el boletín y la página.
+
+Para correrlo a mano: pestaña Actions → Ciclo mensual → Run workflow. En local:
+```
+python src/calcular.py && python src/reportar.py && python src/graficar.py && python src/revisar.py
+```

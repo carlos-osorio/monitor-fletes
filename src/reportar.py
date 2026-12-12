@@ -107,13 +107,26 @@ def main(mes=None):
     corredores = r["corredores"]
     factor = r["factor_comun_pct"]
 
-    md = [f"# {titular(factor, corredores)}",
+    # Contexto editorial del mes, escrito a mano cuando el titular lo necesita.
+    # Si su primera línea es "Titular: ...", reemplaza el titular automático.
+    contexto = Path("contexto") / f"{r['mes_analizado']}.md"
+    texto_contexto, titulo = "", titular(factor, corredores)
+    if contexto.exists():
+        lineas = contexto.read_text(encoding="utf-8").strip().splitlines()
+        if lineas and lineas[0].lower().startswith("titular:"):
+            titulo = lineas[0].split(":", 1)[1].strip()
+            lineas = lineas[1:]
+        texto_contexto = "\n".join(lineas).strip()
+
+    md = [f"# {titulo}",
           f"### Costo del transporte de carga por corredor — {r['mes_analizado']}",
           f"*Generado el {hoy}. Fuente: RNDC (Ministerio de Transporte), "
           f"{r['meses_disponibles']} meses de datos.*",
           "",
           f"**{resumen_mes(factor, corredores)}**",
           ""]
+    if texto_contexto:
+        md += [texto_contexto, ""]
 
     md += ["| Corredor | Costo por tonelada movida 1 km | Pago por viaje: cambio del mes | "
            "Comparado con el promedio | Carga por viaje | Viajes |",
@@ -127,6 +140,17 @@ def main(mes=None):
         md.append(f"| {origen} → {destino} | ${d['flete_ton_km']:,.0f} | "
                   f"{describir_mov(d['variacion_viaje_pct'])} | {comparado} | "
                   f"{describir_carga(d)} | {d['viajes']:,} |")
+    revision = r.get("corredores_en_revision", {})
+    for c, d in revision.items():
+        origen, destino = [nombre_municipio(p) for p in c.split(" → ")]
+        md.append(f"| {origen} → {destino} (\\*) | en revisión | en revisión | — | — | {d['viajes']:,} |")
+    if revision:
+        desde = ", ".join(sorted({d["desde"] for d in revision.values()}))
+        md += ["",
+               f"(\\*) *En revisión desde {desde}*: los valores declarados caen a una fracción del "
+               "nivel previo con la misma mercancía, carga y vehículo, por debajo de lo que cuesta "
+               "operar el viaje. Es probable un cambio en la forma de declarar el valor; el corredor "
+               "se excluye del promedio mientras se verifica."]
 
     md += ["",
            "**Cómo leer la tabla:**",
@@ -160,7 +184,7 @@ def main(mes=None):
     Path("reports").mkdir(exist_ok=True)
     (Path("reports") / f"fletes_{r['mes_analizado'].replace('-','')}.md").write_text(
         texto, encoding="utf-8")
-    print(f"Boletín {r['mes_analizado']} escrito. Titular: {titular(factor, corredores)}")
+    print(f"Boletín {r['mes_analizado']} escrito. Titular: {titulo}")
     if not es_ultimo:
         print("Mes anterior al más reciente: no se actualizan fletes_ultimo.md ni index.html.")
         return

@@ -4,6 +4,51 @@ Módulo terrestre del observatorio de fricción logística. Índice de fletes
 por tonelada-kilómetro sobre datos del RNDC. Formato: lo más reciente arriba.
 
 ---
+## 2026-12-12 — Ciclo mensual automático con revisión antes de publicar
+
+Después de la descarga manual del RNDC, el ciclo corre solo en GitHub Actions, pero no
+publica: abre una propuesta (pull request) que se aprueba a mano. Se descartó la
+publicación automática porque en noviembre la revisión encontró un titular frágil
+(Buenaventura–Cota) y un corredor anómalo encabezando la tabla (Nobsa); ambos habrían
+salido al público. `src/revisar.py` automatiza esa revisión: descomposición mezcla/precio
+de los corredores destacados (con nombres completos de mercancía), valores fuera de
+rango, estado de los corredores en revisión, cambios en el top 20 y cobertura del IPC.
+`src/descargar_ipc.py` intenta bajar el IPC con la dirección habitual del DANE; si falla,
+conserva el archivo y la revisión lo avisa. El contexto editorial puede reemplazar el
+titular automático con una primera línea `Titular: ...`.
+
+---
+## 2026-12-12 — Boletín de noviembre: corredores en revisión y contexto editorial
+
+**Nobsa → Bogotá sale del promedio y del boletín como cifra.** En noviembre encabezaba
+la tabla ("subió 13%") con $158/ton-km, frente a $240–$800 del resto: seguía en el régimen
+anómalo. La lista manual `CORREDORES_EN_REVISION` pasa a `calcular.py` y la usan el
+boletín y la página. Desde el mes dudoso, el corredor sale del factor común (sus Δlog
+quedan en NaN; la mediana los ignora) y el boletín lo muestra al final de la tabla como
+"en revisión", con una nota. El JSON lo lista en `corredores_en_revision`. El factor de
+noviembre pasa de −0,1% a −0,2%. Los boletines de agosto a octubre no se regeneran.
+
+**Contexto editorial por mes (`contexto/AAAA-MM.md`).** Si existe, `reportar.py` lo
+inserta bajo el resumen. Se escribe a mano cuando el titular automático es correcto pero
+incompleto. Primer uso: Buenaventura–Cota, −8,7% en noviembre.
+
+*Corrección del mismo día.* La primera descomposición (−3,6% mezcla, −6,6% precio,
+"laminados −20%") estaba mal: se hizo con el nombre de la mercancía truncado a 34
+caracteres, lo que fundió dos mercancías distintas. Con el nombre completo (`revisar.py`):
+mezcla −8,7%, precio dentro de cada mercancía −1,4%. Las láminas de acero de anchura
+inferior a 600 mm pagan ~$6,1 M por viaje y no cambiaron; las de anchura superior pasaron
+de ~$1,9–2,3 M a $0,6–0,9 M **desde ago. 2026**, con la misma carga (33 t). En noviembre
+hubo menos viajes de acero de ~$6 M (lingotes, alambre, láminas angostas) y más de láminas
+anchas declaradas bajo $1 M. Lección: nunca agrupar por nombres truncados.
+
+**Agosto de 2026 aparece dos veces.** Nobsa → Bogotá (cemento, fundición) y las láminas
+anchas en Buenaventura → Cota caen a una fracción de su valor el mismo mes, en corredores
+y mercancías distintos. Eso sugiere algo sistémico en la forma de declarar el valor, no
+casos aislados. Hipótesis por verificar: la Resolución 20263040016075 de 29-abr-2026, que
+unificó la normativa del RNDC. Los viajes con pago por viaje menor al 35% de la mediana
+de su corredor y mes son 1,5–2,3% del total desde ago. 2025 (0,3–0,4% a inicios de 2025).
+
+---
 ## 2026-11-24 — Página de evolución histórica, contenedores vacíos y Nobsa en revisión
 
 **Página de evolución (`dashboard.html`).** El boletín cuenta qué pasó en el mes; la

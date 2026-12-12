@@ -35,11 +35,7 @@ RUTA_IPC = Path("data/externo/ipc.xlsx")
 FIN_EPISODIO_2024 = "2025-01-01"   # fin del salto asociado al ACPM y al paro de 2024 (DECISIONS.md)
 MESES_BASE = 3                     # base del índice = promedio de los primeros 3 meses
 
-# Corredores cuya serie se corta desde un mes por un cambio probable en la forma
-# de declarar el valor pagado (ver DECISIONS.md). Clave: corredor; valor: primer mes dudoso.
-CORREDORES_EN_REVISION = {
-    "NOBSA BOYACA → BOGOTA BOGOTA D. C.": "2026-08",
-}
+CORREDORES_EN_REVISION = calcular.CORREDORES_EN_REVISION   # una sola lista para boletín y página
 
 AZUL = "#2a78d6"
 GRIS = "#9a9890"
@@ -137,7 +133,7 @@ def preparar():
     var_carga = np.log(ton_viaje).diff()
     cols, _, _ = calcular.seleccionar(var_viaje, var_carga)
 
-    factor = var_viaje[cols].median(axis=1)          # el mismo factor del boletín
+    factor = calcular.enmascarar_revision(var_viaje[cols]).median(axis=1)   # el mismo factor del boletín
     mercado = pd.concat([pd.Series([0.0], index=[pago_viaje.index[0]]), factor]).cumsum()
     mercado = np.exp(mercado)
 

@@ -27,7 +27,13 @@ CARGA_VARIABLE_MAXIMA = 0.30      # excluye corredores con desv. de Δlog(ton po
 MAD_MINIMO = 0.02                 # piso de escala (2%)
 MIN_PERIODOS = 12                 # historia mínima para estimar la escala
 DENSIDAD_MINIMA = 10              # ton/viaje: un tractocamión con menos no transporta carga pesada creíble
-MERCANCIAS_SIN_CARGA = {"CONTENEDOR VACIO"}  # reposicionamientos: no son fletes con carga (DECISIONS.md, nov 2026)
+MERCANCIAS_SIN_CARGA = {"CONTENEDOR VACIO"}
+# Corredores con un cambio probable en la forma de declarar el valor (DECISIONS.md).
+# Clave: corredor; valor: primer mes dudoso. Desde ese mes salen del factor común y
+# del boletín se muestran como "en revisión". Lista manual, no regla automática.
+CORREDORES_EN_REVISION = {
+    "NOBSA BOYACA → BOGOTA BOGOTA D. C.": "2026-08",
+}  # reposicionamientos: no son fletes con carga (DECISIONS.md, nov 2026)
 
 
 def cargar(dir_parquet):
@@ -85,6 +91,15 @@ def seleccionar(var_viaje, var_carga):
     return cols, volatiles, carga_variable
 
 
+def enmascarar_revision(var):
+    """Deja en NaN los meses dudosos de los corredores en revisión."""
+    var = var.copy()
+    for c, desde in CORREDORES_EN_REVISION.items():
+        if c in var:
+            var.loc[var.index >= pd.Timestamp(f"{desde}-01"), c] = np.nan
+    return var
+
+
 def z_sombra(resid):
     """z robusto del residuo, escala expandiente por corredor (solo pasado)."""
     def por_corredor(col):
@@ -112,15 +127,19 @@ def main(mes=None):
     var_carga = np.log(ton_viaje).diff()
 
     cols, volatiles, carga_variable = seleccionar(var_viaje, var_carga)
-    var_v1 = var_viaje[cols]
+    var_v1 = enmascarar_revision(var_viaje[cols])
 
     factor = var_v1.median(axis=1)                 # movimiento común del mercado (pago por viaje)
     resid = var_v1.sub(factor, axis=0)             # idiosincrático por corredor
     z = z_sombra(resid)
 
     ultimo = var_v1.index[-1]
-    corredores = {}
+    corredores, en_revision = {}, {}
     for c in cols:
+        if pd.isna(var_v1.loc[ultimo, c]) and c in CORREDORES_EN_REVISION:
+            en_revision[c] = {"desde": CORREDORES_EN_REVISION[c],
+                              "viajes": int(viajes.loc[ultimo, c])}
+            continue
         corredores[c] = {
             "flete_ton_km": round(float(panel.loc[ultimo, c]), 1),
             "pago_viaje": round(float(pago_viaje.loc[ultimo, c])),
@@ -143,6 +162,7 @@ def main(mes=None):
         "factor_comun_pct": round(100 * float(factor.loc[ultimo]), 1),
         "detección": "modo sombra — sin alertas hasta ~40 meses (ver DECISIONS.md)",
         "corredores": corredores,
+        "corredores_en_revision": en_revision,
     }
 
     Path("data").mkdir(exist_ok=True)
