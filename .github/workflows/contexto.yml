@@ -1,0 +1,40 @@
+# Regenera el boletín cuando se agrega o cambia un contexto editorial
+# (contexto/AAAA-MM.md) dentro de una propuesta del ciclo mensual.
+name: Contexto del boletín
+
+on:
+  push:
+    branches: ["ciclo/**"]
+    paths: ["contexto/**", "data/externo/ipc.xlsx"]
+
+permissions:
+  contents: write
+
+jobs:
+  regenerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install pandas pyarrow numpy matplotlib openpyxl
+
+      - name: Regenerar boletín y página
+        run: |
+          python src/calcular.py
+          python src/reportar.py
+          python src/graficar.py
+          rm -f data/indice_*.json
+
+      - name: Guardar en la misma propuesta
+        run: |
+          git config user.name "ciclo-bot"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet && echo "Sin cambios" && exit 0
+          git commit -m "Regenerar boletín con el contexto editorial"
+          git push
