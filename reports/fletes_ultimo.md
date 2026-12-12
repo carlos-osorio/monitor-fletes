@@ -1,30 +1,34 @@
-# El pago por viaje de la carga pesada se mantuvo estable este mes
-### Costo del transporte de carga por corredor — 2026-10
-*Generado el 2026-11-24. Fuente: RNDC (Ministerio de Transporte), 29 meses de datos.*
+# Buenaventura–Cota: el pago por viaje bajó 9% mientras el mercado se mantuvo estable
+### Costo del transporte de carga por corredor — 2026-11
+*Generado el 2026-12-12. Fuente: RNDC (Ministerio de Transporte), 30 meses de datos.*
 
-**En promedio, el pago por viaje se mantuvo estable este mes, y ningún corredor importante se salió de ese patrón.**
+**En promedio, el pago por viaje se mantuvo estable este mes. 1 corredor(es) se movieron con dinámica propia; ver la tabla.**
+
+*Contexto del titular.* La caída en Buenaventura–Cota se explica casi por completo por un cambio en las mercancías transportadas, no por un cambio de precio: dentro de cada mercancía el pago por viaje bajó apenas 1%. Viajaron menos lingotes de acero, alambre y láminas angostas de acero, que pagan cerca de $6 M por viaje, y más láminas anchas de acero, que desde agosto de 2026 se declaran a menos de $1 M por viaje con la misma carga (antes, cerca de $2 M). Ese valor está por debajo de lo que cuesta operar el viaje y está en verificación.
 
 | Corredor | Costo por tonelada movida 1 km | Pago por viaje: cambio del mes | Comparado con el promedio | Carga por viaje | Viajes |
 |---|---:|---:|---:|---:|---:|
-| Nobsa → Bogota | $139 | bajó 24% | 23% menos que el promedio | 33.5 t | 305 |
-| Buenaventura → Tenjo | $888 | bajó 6% | 5% menos que el promedio | 10.7 t (bajó 10%) | 589 |
-| Buenaventura → Mosquera | $592 | bajó 5% | 3% menos que el promedio | 19.6 t | 702 |
-| Cartagena → Cota | $302 | estable | 3% más que el promedio | 22.3 t (subió 5%) | 706 |
-| Buenaventura → Cota | $445 | estable | 3% más que el promedio | 25.2 t | 1,934 |
-| Cartagena → Madrid | $362 | bajó 4% | 3% menos que el promedio | 19.7 t | 491 |
-| Buenaventura → Medellin | $636 | estable | igual que el promedio | 20.3 t | 842 |
-| Buenaventura → Madrid | $415 | bajó 4% | igual que el promedio | 28.1 t (subió 5%) | 570 |
-| Cartagena → Girardota | $413 | estable | igual que el promedio | 20.4 t (subió 15%) | 630 |
-| Cartagena → Bogota | $352 | estable | igual que el promedio | 18.6 t | 1,722 |
-| Barranquilla → Bogota | $241 | estable | igual que el promedio | 28.7 t | 753 |
-| Buenaventura → Funza | $669 | bajó 3% | igual que el promedio | 16.4 t (bajó 6%) | 1,171 |
-| Cartagena → Tocancipa | $308 | estable | igual que el promedio | 24.4 t | 899 |
-| Cartagena → Medellin | $416 | estable | igual que el promedio | 20.7 t | 592 |
-| Bogota → Cartagena | $390 | estable | igual que el promedio | 14.8 t (subió 5%) | 674 |
-| Buenaventura → Bogota | $575 | estable | igual que el promedio | 20.7 t | 3,598 |
-| Buenaventura → Tocancipa | $558 | estable | igual que el promedio | 20.0 t (subió 10%) | 564 |
-| Cartagena → Funza | $388 | estable | igual que el promedio | 16.8 t | 1,059 |
-| Buenaventura → Itagui | $577 | estable | igual que el promedio | 22.6 t (bajó 5%) | 337 |
+| Buenaventura → Cota | $453 | bajó 9% | 9% menos que el promedio | 22.6 t (bajó 11%) | 1,048 |
+| Cartagena → Madrid | $403 | bajó 6% | 5% menos que el promedio | 16.7 t (bajó 16%) | 493 |
+| Buenaventura → Funza | $610 | subió 3% | 4% más que el promedio | 18.5 t (subió 12%) | 1,090 |
+| Buenaventura → Tenjo | $794 | estable | igual que el promedio | 12.3 t (subió 14%) | 562 |
+| Buenaventura → Bogota | $587 | estable | igual que el promedio | 20.8 t | 3,574 |
+| Buenaventura → Tocancipa | $593 | estable | igual que el promedio | 18.4 t (bajó 8%) | 698 |
+| Buenaventura → Madrid | $414 | estable | igual que el promedio | 27.5 t | 469 |
+| Cartagena → Bogota | $324 | estable | igual que el promedio | 20.5 t (subió 10%) | 1,749 |
+| Buenaventura → Medellin | $599 | estable | igual que el promedio | 22.0 t (subió 8%) | 928 |
+| Bogota → Cartagena | $398 | estable | igual que el promedio | 14.7 t | 622 |
+| Buenaventura → Itagui | $590 | estable | igual que el promedio | 21.7 t (bajó 4%) | 365 |
+| Buenaventura → Mosquera | $450 | estable | igual que el promedio | 25.4 t (subió 26%) | 1,409 |
+| Cartagena → Girardota | $534 | estable | igual que el promedio | 15.5 t (bajó 27%) | 397 |
+| Cartagena → Medellin | $402 | estable | igual que el promedio | 21.6 t (subió 4%) | 541 |
+| Barranquilla → Bogota | $240 | estable | igual que el promedio | 28.9 t | 656 |
+| Cartagena → Cota | $311 | estable | igual que el promedio | 21.5 t (bajó 4%) | 693 |
+| Cartagena → Funza | $385 | estable | igual que el promedio | 16.9 t | 931 |
+| Cartagena → Tocancipa | $309 | estable | igual que el promedio | 24.3 t | 1,000 |
+| Nobsa → Bogota (\*) | en revisión | en revisión | — | — | 237 |
+
+(\*) *En revisión desde 2026-08*: los valores declarados caen a una fracción del nivel previo con la misma mercancía, carga y vehículo, por debajo de lo que cuesta operar el viaje. Es probable un cambio en la forma de declarar el valor; el corredor se excluye del promedio mientras se verifica.
 
 **Cómo leer la tabla:**
 - *Costo por tonelada movida 1 km*: lo que cuesta, en promedio, transportar una tonelada a lo largo de un kilómetro en ese corredor (camiones pesados de carga seca). Sirve para comparar corredores entre sí.
